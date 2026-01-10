@@ -86,7 +86,7 @@
             line-height: 1.6; 
             
             /* 背景圖設定 */
-            background-image: url('網站背景2.jpg'); /* 請確保圖片檔名與路徑正確 */
+            background-image: linear-gradient(rgba(255, 255, 255, 0.5), rgba(255, 255, 255, 0.5)), url('網站背景.jpg');
             background-size: cover;       /* 拉伸圖片填滿整個視窗，保持比例 */
             background-position: center center; /* 圖片置中 */
             background-attachment: fixed; /* 背景固定不動，讓內容滑動 (增加質感) */
@@ -339,7 +339,7 @@
             #fixed-nav-container { left: 10px; top: 37.5vh; transform: translateY(-50%); }
             #fixed-nav-container.is-open { width: calc(87px + var(--side-nav-width) + var(--side-nav-padding)); }
             
-            #fixed-booking-btn { left: 10px; top: calc(37.5vh + 80px); width: 87px; padding: 8px 5px; }
+            #fixed-booking-btn { left: 10px; top: calc(37.5vh + 80px); width: 87px; padding: 8px 5px; transform: translateY(-50%);}
             #fixed-booking-btn svg { width: 18px; height: 18px; }
             #fixed-booking-btn span { font-size: 0.8em; }
 
