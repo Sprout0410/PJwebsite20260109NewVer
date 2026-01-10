@@ -79,12 +79,13 @@
 
         html { scroll-behavior: smooth; }
         
-        /* [修改點 1] 電腦版背景：0.5 透明度濾鏡 + 固定背景 */
+        /* 電腦版背景設定 */
         body { 
             margin: 0; 
             font-family: "Microsoft JhengHei", "Heiti TC", "WenQuanYi Micro Hei", sans-serif;
             line-height: 1.6; 
             
+            /* 電腦版背景：橫向圖 + 0.5濾鏡 + 固定不動 */
             background-image: linear-gradient(rgba(255, 255, 255, 0.5), rgba(255, 255, 255, 0.5)), url('網站背景.jpg');
             background-size: cover;      
             background-position: center center; 
@@ -189,7 +190,7 @@
         /* Tab Panel Base */
         .tab-panel {
             position: relative; opacity: 1; width: 90%; max-width: 1000px; 
-            min-height: var(--content-default-height); /* 預設高度 */
+            min-height: var(--content-default-height);
             margin: 40px auto; border-radius: 12px; overflow: hidden; box-sizing: border-box; color: var(--text-light);
             background-size: cover; background-position: center center; background-repeat: no-repeat;
             scroll-margin-top: 20px;
@@ -333,14 +334,31 @@
             #fixed-nav-container { left: calc((100vw - 1000px) / 4); }
             #fixed-booking-btn { left: calc((100vw - 1000px) / 4); } 
         }
+
+        /* 手機版響應式設定 (針對背景與按鈕的修正) */
         @media (max-width: 768px) {
             :root { --nav-height: 48px; --content-default-height: 480px; --side-nav-width: 200px; }
             
-            /* [修改點 2] 手機版背景：0.5 透明度 + 直式圖 + scroll (不固定) */
+            /* [修正 1] 將 body 背景設為透明，改用偽元素 */
             body {
+                background-image: none;
+                background-color: transparent;
+            }
+
+            /* [修正 1] 使用偽元素創造永遠固定高度的背景 (解決模糊問題) */
+            body::before {
+                content: "";
+                position: fixed;
+                top: 0;
+                left: 0;
+                width: 100%;
+                height: 100vh; /* 關鍵：高度固定為視窗高度 */
+                z-index: -1;
+                /* 手機版直式背景 + 0.5 濾鏡 */
                 background-image: linear-gradient(rgba(255, 255, 255, 0.5), rgba(255, 255, 255, 0.5)), url('網站背景直立版.jpg');
-                background-attachment: scroll; 
+                background-size: cover;
                 background-position: center top;
+                background-repeat: no-repeat;
             }
 
             #fixed-nav-container { left: 10px; top: 37.5vh; transform: translateY(-50%); }
@@ -351,9 +369,15 @@
                 top: calc(37.5vh + 80px); 
                 width: 87px; 
                 padding: 8px 5px; 
-                /* [修改點 3] 修正手機版按鈕水平對齊 */
                 transform: translateY(-50%); 
             }
+            
+            /* [修正 2] 強制覆寫手機上的 hover 效果 (解決按鈕亂跳問題) */
+            #fixed-booking-btn:hover, #fixed-booking-btn:focus, #fixed-booking-btn:active {
+                transform: translateY(-50%); 
+                transform: translateY(-50%) scale(1.05); /* 保留微幅縮放，但移除水平位移 */
+            }
+
             #fixed-booking-btn svg { width: 18px; height: 18px; }
             #fixed-booking-btn span { font-size: 0.8em; }
 
